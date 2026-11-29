@@ -2,6 +2,7 @@ package org.acme;
 
 import io.quarkus.test.junit.QuarkusTest;
 import jakarta.inject.Inject;
+import org.acme.service.DatabaseService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -15,12 +16,11 @@ import static org.hamcrest.Matchers.*;
 class StudentResourceTest {
 
     @Inject
-    StudentResource resource; // to get a handle on the id and the map field
+    DatabaseService ds;
 
     @BeforeEach
     void reset() {
-        // Guaranties a deterministic start for each single test, no matter the order.
-        resource.datasourceReset(); // seeds 2 datasets
+        ds.reset();
     }
 
     @Test
