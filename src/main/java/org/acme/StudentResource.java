@@ -54,4 +54,11 @@ public class StudentResource {
                 uriInfo.getAbsolutePathBuilder().path(incoming.getId() + "").build())
                 .entity(incoming).build();
     }
+
+    @DELETE
+    @Path("/{id}")
+    public Response deleteStudent(@PathParam("id") long id) {
+        students.remove(id);
+        return Response.noContent().build();
+    }
 }
