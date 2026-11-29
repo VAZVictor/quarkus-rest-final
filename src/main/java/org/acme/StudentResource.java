@@ -1,11 +1,7 @@
 package org.acme;
 
-import jakarta.ws.rs.GET;
-import jakarta.ws.rs.Path;
-import jakarta.ws.rs.PathParam;
-import jakarta.ws.rs.Produces;
-import jakarta.ws.rs.core.MediaType;
-import jakarta.ws.rs.core.Response;
+import jakarta.ws.rs.*;
+import jakarta.ws.rs.core.*;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -48,5 +44,14 @@ public class StudentResource {
         return Response.ok(s).build();
     }
 
-
+    @POST
+    @Consumes(MediaType.APPLICATION_JSON)
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response createStudent(Student incoming, @Context UriInfo uriInfo) {
+        incoming.setId(nextId++);
+        students.put(incoming.getId(), incoming);
+        return Response.created(
+                uriInfo.getAbsolutePathBuilder().path(incoming.getId() + "").build())
+                .entity(incoming).build();
+    }
 }
