@@ -13,11 +13,13 @@ import java.util.Map;
 @Path("/students")
 public class StudentResource {
 
-    private final Map<Long,Student> students = new HashMap<>();
-    private Long nextId = 1L;
+    Long nextId = 1L;
+    final Map<Long,Student> students = new HashMap<>();
 
-    public StudentResource() {
-        // Initialize it in the constructor.
+    void datasourceReset() {
+        students.clear();
+        nextId = 1L;
+
         DateTimeFormatter f = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
         Student s = Student.builder().id(nextId++).fullName("Gerald Unterrainer").email("gerald@unterrainer.info")
                 .birthDate(LocalDateTime.parse("1975-05-02 00:00", f)).build();
@@ -25,6 +27,10 @@ public class StudentResource {
         s = Student.builder().id(nextId++).fullName("Kasperl Unterrainer").email("kasperl@unterrainer.info")
                 .birthDate(LocalDateTime.parse("1995-10-23 00:00", f)).build();
         students.put(s.getId(), s);
+    }
+
+    public StudentResource() {
+        datasourceReset();
     }
 
     @GET
