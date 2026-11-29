@@ -61,4 +61,19 @@ public class StudentResource {
         students.remove(id);
         return Response.noContent().build();
     }
+
+    @PUT
+    @Path("/{id}")
+    @Consumes(MediaType.APPLICATION_JSON)
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response updateStudent(@PathParam("id") long id, Student incoming) {
+        if (!students.containsKey(id)) {
+            return Response.status(Response.Status.NOT_FOUND)
+                    .entity(Map.of("error", "Student not found")).build();
+        }
+
+        incoming.setId(id);
+        students.put(id, incoming);
+        return Response.ok(incoming).build(); // 200 + updated object
+    }
 }
